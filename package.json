@@ -1,0 +1,26 @@
+{
+  "name": "youtube-sheets-classifier",
+  "version": "1.0.0",
+  "description": "YouTube 播放清單同步到 Google Sheets 並用 Gemini AI 自動分類",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "sync": "node index.js",
+    "test": "node test-classification.js",
+    "clear": "node clear-sheet.js",
+    "list": "node clear-sheet.js --list"
+  },
+  "keywords": [
+    "youtube",
+    "google-sheets",
+    "gemini-ai",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "googleapis": "^131.0.0",
+    "dotenv": "^16.3.1",
+    "@google/generative-ai": "^0.21.0"
+  }
+}
