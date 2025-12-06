@@ -25,6 +25,13 @@
 
 ## 🚀 快速開始
 
+### 使用方式
+
+本專案提供兩種使用方式：
+
+1. **API Server 模式**（推薦用於前端整合）- 提供 RESTful API 給前端使用
+2. **資料同步模式** - 定期從 YouTube 抓取資料並分類
+
 ### 1. 環境需求
 
 - Node.js 14.x 或更高版本
@@ -116,10 +123,30 @@ node test-classification.js
 
 ## 📝 正式執行
 
+### 方式 A：啟動 API Server（用於前端整合）
+
+```bash
+npm start
+```
+
+這會啟動一個 RESTful API server，預設運行在 `http://localhost:3000`
+
+**可用的 API endpoints：**
+- `GET /api/podcasts` - 取得所有 Podcasts（支援講師、分類篩選）
+- `GET /api/podcasts/:id` - 取得單一 Podcast
+- `GET /api/instructors` - 取得講師列表
+- `GET /api/categories` - 取得分類列表
+- `GET /api/stats` - 取得統計資料
+- `GET /health` - 健康檢查
+
+**詳細 API 文件請參考：[API_DOCUMENTATION.md](API_DOCUMENTATION.md)**
+
+### 方式 B：執行資料同步（定期更新資料）
+
 確認測試結果準確度可接受後，執行完整同步：
 
 ```bash
-node index.js
+npm run sync
 ```
 
 這會：
@@ -222,12 +249,18 @@ const model = genAI.getGenerativeModel({
 
 ```
 .
-├── index.js                 # 主程式（完整同步）
+├── api-server.js            # API 伺服器（主程式）
+├── index.js                 # 資料同步腳本
 ├── test-classification.js   # 測試腳本（5 筆測試）
+├── auth.js                  # Google Sheets 認證模組
+├── clear-sheet.js           # 清空工作表工具
+├── convert-json-to-env.js   # Service Account 轉換工具
 ├── package.json            # 依賴管理
 ├── .env                    # 環境變數（需自行建立）
 ├── .gitignore              # Git 忽略清單
 ├── README.md               # 本文件
+├── API_DOCUMENTATION.md    # API 文件
+├── ENV_SETUP.md            # 環境設定說明
 └── youtube-small-talk-*.json  # Service Account 認證檔案
 ```
 
